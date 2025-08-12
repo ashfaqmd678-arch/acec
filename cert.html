@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advance Computer Education Center</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="container">
+       <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+  <img src="logo.png" alt="Advance Computer Education Center" class="logo-img" />
+</div>
+
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+          <a href="#">Courses</a>
+          <ul class="dropdown-content">
+            <li><a href="mdcam.html">MDCAM</a></li>
+            <li><a href="dmgd.html">DMGD</a></li>
+            <li><a href="adst.html">ADST</a></li>
+            <li><a href="tally.html">Tally Prime</a></li>
+            <li><a href="web.html">Web Designing</a></li>
+            <li><a href="gd.html">DTP(Graphic Designing)</a></li>
+           
+            
+          </ul>
+        </li>
+        <li><a href="./cert.html">Certificates</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        
+      </ul>
+    </nav>
+          <!-- Hero Banner -->
+    <section class="inh">
+     
+      <p>Admission Are Open And Seats Are Limited. Hurry Up!🚀</p>
+      <a href="#enroll" class="btnd enroll-btnd">Enroll Now</a>
+    </section>
+
+
+        <!-- Certificate Generator Section -->
+        <section class="certificate-section">
+            <h2>Generate Your Certificate</h2>
+            <div class="certificate-container">
+                <form id="certificateForm">
+                    <label for="studentName">Student Name:</label>
+                    <input type="text" id="studentName" name="studentName" required>
+
+                    <label for="fatherName">Father's Name:</label>
+                    <input type="text" id="fatherName" name="fatherName" required>
+
+                    <label for="course">Course:</label>
+                    <input type="text" id="course" name="course" required>
+                    <label for="passcode">Enter Passcode:</label>
+                    <input type="password" id="passcode" name="passcode" required>
+
+
+                    <button type="submit">Generate Certificate</button>
+                    
+                </form>
+                <canvas id="certificateCanvas" width="800" height="600" style="display: none;"></canvas>
+                <a id="downloadLink" download="Certificate.png" style="display: none; margin-top:5px;">Download Certificate</a>
+<!--                 <button id="printButton" class="secondary-btn" style="display: none; margin-top:5px;">Print Certificate</button> -->
+            </div>
+        </section>
+
+        <!-- Banner -->
+        <section class="banner">
+            <h2>Register Now and Start Learning From Industry Experts!</h2>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+             <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="mdcam.html">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Career</a>
+      </div>
+            <p>&copy; 2025 Advance Computer Education Center. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="passcode.js"></script>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('.nav-links');
+            nav.classList.toggle('nav-active');
+        }
+       
+
+// // Print handler
+// document.getElementById('printButton').addEventListener('click', function () {
+//   const dataUrl = document.getElementById('certificateCanvas').toDataURL();
+//   const printWindow = window.open('', '_blank');
+//   printWindow.document.write(`<img src="${dataUrl}" style="width:100%">`);
+//   printWindow.document.close();
+//   printWindow.focus();
+//   printWindow.print();
+// });
+
+      document.getElementById('certificateForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const name = document.getElementById('studentName').value;
+  const father = document.getElementById('fatherName').value;
+  const course = document.getElementById('course').value;
+    const passcode = document.getElementById('passcode').value;
+
+  // // ✅ Set your secure passcode here
+
+
+  if (passcode !== VALID_PASSCODE) {
+    alert('Invalid passcode. Please contact the institute for assistance.');
+    return;
+  }
+
+
+  const canvas = document.getElementById('certificateCanvas');
+  const ctx = canvas.getContext('2d');
+         
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const bg = new Image();
+  const logo = new Image();
+  const signature = new Image();
+  const mesc = new Image();
+
+  bg.src = 'bg.png';
+  logo.src = 'logo.png';
+  signature.src = 'signature.png';
+  mesc.src = 'msme.png';
+
+  Promise.all([
+    new Promise(res => bg.onload = res),
+    new Promise(res => logo.onload = res),
+    new Promise(res => signature.onload = res),
+    new Promise(res => mesc.onload = res)
+  ]).then(() => {
+    // Draw background
+    ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
+
+    // Logo (centered and larger)
+    const logoWidth = 108; // 80 * 1.35
+    const logoHeight = 108;
+    const logoX = (canvas.width - logoWidth) / 2;
+    
+    ctx.drawImage(logo, logoX, 100, logoWidth, logoHeight);
+
+    // Institute Name (centered below logo)
+    ctx.font = '28px Poppins';
+    ctx.fillStyle = 'rgb(193, 18, 31)';
+    ctx.textAlign = 'center';
+    ctx.fillText('Advance Computer Education Center', canvas.width / 2, 240);
+
+    // Certificate Title
+    ctx.font = '24px Poppins';
+    ctx.fillStyle = '#000';
+    ctx.fillText('Certificate of Completion', canvas.width / 2, 280);
+
+    // Body Text
+    ctx.font = '18px Poppins';
+    ctx.fillText(`This is to certify that`, canvas.width / 2, 310);
+    ctx.fillText(`${name}`, canvas.width / 2, 335);
+    ctx.fillText(`S/O ${father}`, canvas.width / 2, 360);
+    ctx.fillText(`has successfully completed the ${course} course.`, canvas.width / 2, 385);
+
+    // Signature
+    const signatureX = canvas.width - 230;
+    const signatureY = 410;
+    ctx.drawImage(signature, signatureX, signatureY, 120, 60);
+
+    // Authorized Text
+    ctx.font = '14px Poppins';
+    ctx.fillText('Authorized Signatory', signatureX + 60, signatureY + 70);
+
+    // Issued Date (left-aligned, same Y as signature text)
+    ctx.textAlign = 'left';
+    ctx.fillText('Issued Date: ' + new Date().toLocaleDateString(), 80, signatureY + 70);
+
+    // MSME logo at bottom center, 40px above bottom
+    const mescWidth = 100;
+    const mescHeight = 60;
+    const mescX = (canvas.width - mescWidth) / 2;
+    const mescY = canvas.height - 120 - mescHeight;
+    ctx.drawImage(mesc, mescX, mescY, mescWidth, mescHeight);
+      
+// MSME Registration Number (centered below logo)
+ctx.font = '14px Poppins';
+ctx.fillStyle = '#000';
+ctx.textAlign = 'center';
+ctx.fillText('MSME Reg. No: UDYAM-UP-00-0123456', canvas.width / 2, mescY + mescHeight + 20);
+
+    // Show canvas and link
+    canvas.style.display = 'block';
+    const downloadLink = document.getElementById('downloadLink');
+    downloadLink.href = canvas.toDataURL();
+    downloadLink.style.display = 'inline-block';
+    downloadLink.innerText = 'Download Certificate';
+  });
+});
+
+
+    </script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

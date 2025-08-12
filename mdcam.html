@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Course | Advance Computer Education Center</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container">
+   <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+  <img src="logo.png" alt="Advance Computer Education Center" class="logo-img" />
+</div>
+
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+          <a href="#">Courses</a>
+          <ul class="dropdown-content">
+            <li><a href="mdcam.html">MDCAM</a></li>
+            <li><a href="dmgd.html">DMGD</a></li>
+            <li><a href="adst.html">ADST</a></li>
+            <li><a href="tally.html">Tally Prime</a></li>
+            <li><a href="web.html">Web Designing</a></li>
+            <li><a href="gd.html">DTP(Graphic Designing)</a></li>
+           
+            
+          </ul>
+        </li>
+        <li><a href="./cert.html">Certificates</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        
+      </ul>
+    </nav>
+
+  <!-- Hero Banner -->
+<section class="course-hero">
+  <h1>MDCAM - Master Diploma in Computer Application & Office Management</h1>
+  <p>Industry-accepted CARRIER program in Information Technology with 100% placement-oriented training.</p>
+  <a href="#enroll" class="btn enroll-btn">Enroll Now</a>
+</section>
+
+<!-- Course Overview -->
+<section class="course-details">
+  <div class="course-intro">
+<!-- <div style="height: 70%; overflow: hidden; position: relative;">
+  <img src="./mdcam.png" alt="MDCAM Course Image" 
+       style="width: 100%; position: relative; top: -15%;"/>
+</div> -->
+
+    <div>
+      <h2>Why Choose MDCAM?</h2>
+      <p>This 18-month Master Diploma is specially crafted for individuals looking to build a career in office management, accounting, and advanced computer applications. The course offers hands-on training, real-time projects, and certifications that are recognized across industries.</p>
+      <ul>
+        <li>
+          <strong>Office & Design Modules:</strong><br>
+          Fundamentals & Windows, Microsoft Office (W, E, P, A), Graphics Designing (DTP), Internet Concepts, Web Designing
+        </li>
+        <li>
+          <strong>Professional & Technical Skills:</strong><br>
+          Tally ERP9 with GST, Animation, Computer Hardware, Printing Method, Networking Information*
+        </li>
+        <li>
+          <strong>Productivity & Career Skills:</strong><br>
+          Hindi Typing, English Typing, Cyber Security, Interview Training
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Highlight Section -->
+<section class="highlight">
+  <h2>Live Projects + Government Certification</h2>
+  <p>Complete this course and earn a government-recognized certificate. Work on real-world projects that prepare you for jobs in both private and public sectors.</p>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="feature">
+    <h3>🏢 In-Depth Curriculum</h3>
+    <p>Get trained in Office Tools, Accounting, Web Designing, and more – all in one program.</p>
+  </div>
+  <div class="feature">
+    <h3>💼 Job-Ready Training</h3>
+    <p>Interview preparation, resume support, and placement assistance included.</p>
+  </div>
+  <div class="feature">
+    <h3>🧪 Hands-On Practical Learning</h3>
+    <p>Learn through real-life simulations, hardware practice, and typing modules.</p>
+  </div>
+</section>
+
+
+    <!-- Call To Action -->
+    <section class="cta" id="enroll">
+      <h2>Join the Future of Tech</h2>
+      <p>Let your ideas shape the web. Gain real skills, not just a certificate.</p>
+      <a href="contact.html" class="btn cta-btn">Talk to Our Counselor</a>
+    </section>
+
+    <!-- Footer (already styled separately) -->
+    <footer>
+       <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="mdcam.html">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Career</a>
+      </div>
+      <p>&copy; 2025 Advance Computer Education Center. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.querySelector('.nav-links');
+      nav.classList.toggle('nav-active');
+    }
+  </script>
+</body>
+
+</html>

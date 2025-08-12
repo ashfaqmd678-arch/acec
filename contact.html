@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advance Computer Education Center</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+  <img src="logo.png" alt="Advance Computer Education Center" class="logo-img" />
+</div>
+
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+          <a href="#">Courses</a>
+          <ul class="dropdown-content">
+            <li><a href="mdcam.html">MDCAM</a></li>
+            <li><a href="dmgd.html">DMGD</a></li>
+            <li><a href="adst.html">ADST</a></li>
+            <li><a href="tally.html">Tally Prime</a></li>
+            <li><a href="web.html">Web Designing</a></li>
+            <li><a href="gd.html">DTP(Graphic Designing)</a></li>
+           
+            
+          </ul>
+        </li>
+        <li><a href="./cert.html">Certificates</a></li>
+        <li><a href="./contact.html">Contact Us</a></li>
+        
+      </ul>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="inh">
+      <p>Admissions Are Open And Seats Are Limited. Hurry Up!🚀</p>
+      <a href="#contact" class="btnd enroll-btnd">Enroll Now</a>
+    </section>
+
+  <!-- Contact Form Section -->
+<section class="certificate-section" id="contact">
+  <h2>Contact Us for Course Registration</h2>
+  <div class="certificate-container">
+    <form id="whatsappForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required />
+
+      <label for="whatsapp">WhatsApp Number:</label>
+      <input type="tel" id="whatsapp" required placeholder="Include country code e.g., +91" />
+
+      <label for="school">School/College:</label>
+      <input type="text" id="school" required />
+
+      <label for="course">Select Course:</label>
+      <select id="course" required>
+        <option value="" disabled selected>Select a course</option>
+        <option value="MDCAM">MDCAM</option>
+        <option value="DMGD">DMGD</option>
+        <option value="ADST">ADST</option>
+        <option value="Graphic Design">Graphic Design</option>
+        <option value="Tally Prime">Tally Prime</option>
+        <option value="Web Designing">Web Designing</option>
+        <option value="DTP(Graphic Designing)">DTP(Graphic Designing)</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</section>
+     <!-- Google Map -->
+<div style="margin-top: 20px;">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d223.23995676959822!2d80.3335523211825!3d26.460908225594945!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c479f661d8fbb%3A0x7900e836d9d1e75d!2sADVANCE%20COMPUTER%20EDUCATION%20CENTRE!5e0!3m2!1sen!2sin!4v1754645863946!5m2!1sen!2sin"
+    width="100%"
+    height="350"
+    style="border:0; border-radius: 8px;"
+    allowfullscreen=""
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+
+    <!-- Banner -->
+    <section class="banner">
+      <h2>Register Now and Start Learning From Industry Experts!</h2>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+       <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="mdcam.html">Courses</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Career</a>
+      </div>
+      <p>&copy; 2025 Advance Computer Education Center. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+            function toggleMenu() {
+            const nav = document.querySelector('.nav-links');
+            nav.classList.toggle('nav-active');
+        }
+    document.getElementById("whatsappForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const whatsapp = document.getElementById("whatsapp").value;
+      const school = document.getElementById("school").value;
+      const course = document.getElementById("course").value;
+
+      const message = `Hello, I am interested in joining a course.\n\nName: ${name}\nWhatsApp: ${whatsapp}\nSchool/College: ${school}\nCourse: ${course}`;
+
+      const phoneNumber = "916386336988"; // Replace with your WhatsApp business number
+      const encodedMessage = encodeURIComponent(message);
+      window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank");
+    });
+  </script>
+</body>
+
+</html>
